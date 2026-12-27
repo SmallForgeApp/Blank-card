@@ -65,6 +65,9 @@ const DECKS={
 const PICS=Object.fromEntries('Fish:🐟 Ship:🚢 Shop:🏪 Chip:🍟 Chick:🐥 Duck:🦆 Sock:🧦 Ring:💍 King:🤴 Bath:🛁 Moon:🌙 Boot:🥾 Food:🍽️ Book:📖 Foot:🦶 Rain:🌧️ Bee:🐝 Feet:👣 Night:🌃 Light:💡 Boat:⛵ Coat:🧥 Goat:🐐 Soap:🧼 Car:🚗 Fork:🍴 Corn:🌽 Cow:🐄 Owl:🦉 Coin:🪙 Chair:🪑 Hair:💇 Frog:🐸 Drum:🥁 Flag:🚩 Crab:🦀 Tent:⛺ Milk:🥛 Hand:✋ Gift:🎁 Plug:🔌 Sled:🛷 Star:⭐ Spoon:🥄 Train:🚆 Tree:🌳 Clock:🕒 Snail:🐌 Toast:🍞 Cake:🎂 Kite:🪁 Bone:🦴 Rose:🌹 Cloud:☁️ House:🏠 Mouse:🐭 Pie:🥧 Tie:👔 Leaf:🍃 Seal:🦭 Peach:🍑 Boy:👦 Toy:🧸 Girl:👧 Bird:🐦 Shirt:👕 Whale:🐳 Wheel:🛞 Phone:📱 Dolphin:🐬 Screw:🔩 Key:🔑'.split(' ').map(x=>x.split(':')));
 const CLUES={};'Animal:Fish Chick Duck Bee Goat Cow Owl Frog Crab Snail Mouse Seal Bird Whale Dolphin|Food:Chip Food Corn Milk Toast Cake Pie Peach|Place:Shop Barn Shed Nest Pond House Home|Clothes:Sock Boot Coat Belt Tie Shirt|Body:Foot Feet Hair Tail Nail Hand Bone Paw|Vehicle:Ship Boat Car Train Sled Pram|Nature:Moon Rain Night Star Tree Rose Leaf Cloud Sand|Person:King Boy Girl|Toy:Drum Kite Toy Cube'.split('|').forEach(g=>{const [c,l]=g.split(':');l.split(' ').forEach(w=>CLUES[w]=c)});
 const clue=(d,w)=>({Things:'Object',Animals:'Animal',Places:'Place',Jobs:'Job',Food:'Food'})[d]||(DECKS[d]?CLUES[w]||'Object':'Your own words');
+const tip=(d,w)=>{const c=clue(d,w);if(!d.startsWith('Phase'))return 'Clue: '+c;
+if(d==='Phase 5 sounds')return 'Clue: '+({Vehicle:'You ride it',Nature:'Outside',Object:'A thing'}[c]||c);
+return 'Tip: '+({Animal:'Pet or zoo',Food:'Yum',Place:'Go in it',Clothes:'Put it on',Body:'On you',Vehicle:'It can zoom',Nature:'Sun and rain',Person:'A man or a lad',Toy:'Fun'}[c]||'A thing')};
 const SPY='<div aria-hidden="true" style="font-size:5rem;line-height:1.3">🥷</div>';
 const pic=w=>S.pics&&PICS[w]?`<div aria-hidden="true" style="font-size:5rem;line-height:1.3">${PICS[w]}</div>`:'';
 const app=document.getElementById('app');
@@ -126,7 +129,7 @@ save('pass',i);
 show(`<div class="card"><p>Pass the phone to</p><b>${esc(G.names[i])}</b><p>Don’t let anyone else look.</p></div>`);
 const imp=G.imps.has(i),c=app.querySelector('.card'),closed=c.innerHTML;
 const mode=S.pm[G.names[i]]||'never';let shown=mode==='always',timed=false;
-const secret=()=>imp?`${SPY}<b>You’re the impostor</b><p>${S.hint?'Clue: '+esc(clue(G.deck,G.word)):'No hints. Good luck.'}</p>`:`<p>The word is</p>${shown?pic(G.word):''}<b>${esc(G.word)}</b>`;
+const secret=()=>imp?`${SPY}<b>You’re the impostor</b><p>${S.hint?esc(tip(G.deck,G.word)):'No hints. Good luck.'}</p>`:`<p>The word is</p>${shown?pic(G.word):''}<b>${esc(G.word)}</b>`;
 const p=btn('Press and hold to peek',null,'',true);let since=0,done=false;
 const open=()=>{since=Date.now();c.innerHTML=secret();c.classList.toggle('blank',imp);
 if(mode==='later'&&!shown&&!imp){c.insertAdjacentHTML('beforeend','<div class="line"><i></i></div><p>Picture coming…</p>');tick=setTimeout(()=>{shown=true;c.innerHTML=secret()},5000)}};
