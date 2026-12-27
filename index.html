@@ -1,0 +1,178 @@
+<!doctype html>
+<html lang="en-GB">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>Blank Card</title>
+<meta name="claude:search" content="Blank Card is a pass-the-phone party word game for 3 to 12 players. Everyone sees a secret word except the impostor, then players give clues and vote. A bluffing, social deduction game on a green card table.">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Bricolage+Grotesque:opsz,wght@12..96,500;12..96,800&display=swap">
+<style>
+:root{box-sizing:border-box;padding-top:env(safe-area-inset-top,0px);padding-bottom:env(safe-area-inset-bottom,0px);--bg:#1f5c4a;--ink:#f6fbf8;--card:#fff;--cardink:#14231e;--hot:#ffcf33;--red:#c4302b}
+@media(prefers-color-scheme:dark){:root:not([data-theme="light"]){color-scheme:dark;--bg:#0f2f26;--card:#e8efec}}
+:root[data-theme="dark"]{--bg:#0f2f26;--card:#e8efec}
+*{box-sizing:border-box}
+html,body{overscroll-behavior:none}
+.shake{animation:shake .5s infinite}@keyframes shake{25%{transform:rotate(-3deg)}75%{transform:rotate(3deg)}}
+.flip{animation:flip .7s ease-out}@keyframes flip{from{transform:rotateY(90deg) scale(.8)}}
+.stamp{border:5px solid;border-radius:10px;padding:4px 14px;font-size:2rem;font-weight:800;rotate:-8deg;margin:14px;animation:stamp .4s .7s both}@keyframes stamp{from{opacity:0;scale:2.5}}
+@media(prefers-reduced-motion:reduce){.shake,.flip,.stamp{animation:none}}
+body{margin:0;background:var(--bg);color:var(--ink);font:500 17px/1.45 "Bricolage Grotesque",system-ui,sans-serif}
+main{max-width:440px;margin:auto;padding:24px 18px 40px}
+h1{font-size:2.6rem;line-height:1;margin:0 0 8px;font-weight:800}
+h2{font-size:1.6rem;margin:0 0 12px}
+label{display:block;margin:16px 0 4px}
+textarea,select{width:100%;font:inherit;padding:10px;border-radius:8px;border:0;background:var(--card);color:var(--cardink)}
+button{display:block;width:100%;font:800 1.1rem "Bricolage Grotesque",system-ui,sans-serif;padding:14px;margin-top:12px;border:0;border-radius:10px;background:var(--hot);color:#14231e;cursor:pointer}
+button.alt{background:transparent;color:var(--ink);border:2px solid var(--ink)}
+button:focus-visible{outline:3px solid #fff;outline-offset:2px}
+.card{background:var(--card);color:var(--cardink);border-radius:18px;min-height:320px;display:flex;flex-direction:column;justify-content:center;align-items:center;text-align:center;padding:24px;margin-top:16px;box-shadow:8px 8px 0 #0004}
+.card b{font-size:2.3rem;line-height:1.1;overflow-wrap:anywhere}
+.blank{border:6px dashed var(--red)}
+.blank b{color:var(--red)}
+.big{font-size:4rem;font-weight:800;text-align:center;margin:16px 0}
+button,button.alt{user-select:none;-webkit-user-select:none;-webkit-touch-callout:none;touch-action:none;background-image:linear-gradient(#0004,#0004);background-repeat:no-repeat;background-size:0 100%}
+button.holding{background-size:100% 100%;transition:background-size .9s linear}
+body.busted{background:#7d100d}body.busted .card{background:#14231e;color:#fff;border:8px solid var(--hot);animation:slam .6s ease-in,shake .3s .6s 5}
+body.busted .stamp{font-size:3.2rem;color:var(--hot)!important}
+@keyframes slam{from{scale:3;opacity:0;rotate:15deg}}
+.bit{position:fixed;top:-30px;width:18px;height:26px;border-radius:3px;background:#fff;border:2px dashed var(--red);pointer-events:none;animation:fall 2.4s linear both}@keyframes fall{to{translate:0 110vh;rotate:540deg}}
+@media(prefers-reduced-motion:reduce){body.busted .card{animation:none}.bit{display:none}}
+button.tiny{width:auto;margin:36px 16px 12px auto;padding:6px 10px;font-size:.75rem;background-color:transparent;color:var(--ink);opacity:.45}
+button.tiny.holding{opacity:1;transition:background-size 2s linear}
+.line{width:100%;height:14px;margin-top:20px;border-radius:7px;background:#0002;overflow:hidden}.line i{display:block;height:100%;background:var(--red);transform-origin:left;animation:drain 5s linear forwards}@keyframes drain{to{transform:scaleX(0)}}
+[hidden]{display:none!important}
+.hero{text-align:center;margin-bottom:24px}.hero h1{font-size:3.2rem}
+.fan{height:120px;position:relative}.fan i{position:absolute;left:calc(50% - 38px);top:8px;width:76px;height:104px;border-radius:10px;background:var(--card);box-shadow:4px 4px 0 #0004;transform-origin:50% 130%;rotate:-22deg}
+.fan i:nth-child(2){rotate:0deg}.fan i:nth-child(3){rotate:22deg;border:4px dashed var(--red);color:var(--red);font:800 3rem/92px "Bricolage Grotesque",sans-serif;font-style:normal}
+.head{font-weight:800;font-size:1.2rem;margin:18px 0 8px;padding:0}fieldset{border:0;padding:0;margin:0;min-width:0}
+.chip{display:inline-block;margin:0 8px 8px 0;position:relative}.chip input{position:absolute;opacity:0}.chip span{display:block;padding:10px 14px;border:2px solid var(--ink);border-radius:99px;cursor:pointer}
+.chip input:checked+span{background:var(--hot);border-color:var(--hot);color:#14231e}.chip input:checked+span::before{content:"✓ "}.chip input:focus-visible+span{outline:3px solid #fff;outline-offset:2px}
+details{margin-top:20px;border-top:2px solid #fff4}summary{font-weight:800;font-size:1.2rem;padding:14px 0;cursor:pointer}
+</style>
+</head>
+<body>
+<main id="app"></main>
+<script>
+const DECKS={
+"Food":["Pancake","Sushi","Popcorn","Curry","Doughnut","Pickle","Lasagne","Ice lolly","Crumpet","Avocado","Trifle","Gravy"],
+"Animals":["Penguin","Hedgehog","Octopus","Giraffe","Badger","Flamingo","Sloth","Shark","Owl","Camel","Otter","Wasp"],
+"Places":["Library","Airport","Lighthouse","Dentist","Castle","Campsite","Cinema","Submarine","Allotment","Museum","Launderette","Volcano"],
+"Things":["Umbrella","Toaster","Ladder","Passport","Kettle","Trampoline","Stapler","Candle","Wheelbarrow","Sunglasses","Doorbell","Suitcase"],
+"Jobs":["Plumber","Astronaut","Chef","Referee","Magician","Postie","Vet","Lifeguard","Farmer","Pilot","Barber","Librarian"],
+"Phase 3 sounds":"Fish Ship Shop Chip Chick Duck Sock Ring King Bath Shed Moon Boot Food Book Foot Rain Tail Nail Sail Bee Feet Night Light Boat Coat Goat Soap Car Barn Fork Corn Cow Owl Coin Chair Hair".split(' '),
+"Phase 4 sounds":"Frog Drum Flag Crab Tent Nest Milk Lamp Hand Sand Pond Desk Gift Belt Plug Pram Sled Twig Stamp Star Spoon Train Tree Clock Brush Snail Toast".split(' '),
+"Phase 5 sounds":"Cake Kite Bone Rose Home Cube Tray Cloud House Mouse Pie Tie Leaf Seal Peach Boy Toy Girl Bird Shirt Glue Paw Straw Whale Wheel Phone Dolphin Screw Key".split(' ')};
+const PICS=Object.fromEntries('Fish:🐟 Ship:🚢 Shop:🏪 Chip:🍟 Chick:🐥 Duck:🦆 Sock:🧦 Ring:💍 King:🤴 Bath:🛁 Moon:🌙 Boot:🥾 Food:🍽️ Book:📖 Foot:🦶 Rain:🌧️ Bee:🐝 Feet:👣 Night:🌃 Light:💡 Boat:⛵ Coat:🧥 Goat:🐐 Soap:🧼 Car:🚗 Fork:🍴 Corn:🌽 Cow:🐄 Owl:🦉 Coin:🪙 Chair:🪑 Hair:💇 Frog:🐸 Drum:🥁 Flag:🚩 Crab:🦀 Tent:⛺ Milk:🥛 Hand:✋ Gift:🎁 Plug:🔌 Sled:🛷 Star:⭐ Spoon:🥄 Train:🚆 Tree:🌳 Clock:🕒 Snail:🐌 Toast:🍞 Cake:🎂 Kite:🪁 Bone:🦴 Rose:🌹 Cloud:☁️ House:🏠 Mouse:🐭 Pie:🥧 Tie:👔 Leaf:🍃 Seal:🦭 Peach:🍑 Boy:👦 Toy:🧸 Girl:👧 Bird:🐦 Shirt:👕 Whale:🐳 Wheel:🛞 Phone:📱 Dolphin:🐬 Screw:🔩 Key:🔑'.split(' ').map(x=>x.split(':')));
+const CLUES={};'Animal:Fish Chick Duck Bee Goat Cow Owl Frog Crab Snail Mouse Seal Bird Whale Dolphin|Food:Chip Food Corn Milk Toast Cake Pie Peach|Place:Shop Barn Shed Nest Pond House Home|Clothes:Sock Boot Coat Belt Tie Shirt|Body:Foot Feet Hair Tail Nail Hand Bone Paw|Vehicle:Ship Boat Car Train Sled Pram|Nature:Moon Rain Night Star Tree Rose Leaf Cloud Sand|Person:King Boy Girl|Toy:Drum Kite Toy Cube'.split('|').forEach(g=>{const [c,l]=g.split(':');l.split(' ').forEach(w=>CLUES[w]=c)});
+const clue=(d,w)=>({Things:'Object',Animals:'Animal',Places:'Place',Jobs:'Job',Food:'Food'})[d]||(DECKS[d]?CLUES[w]||'Object':'Your own words');
+const SPY='<div aria-hidden="true" style="font-size:5rem;line-height:1.3">🥷</div>';
+const pic=w=>S.pics&&PICS[w]?`<div aria-hidden="true" style="font-size:5rem;line-height:1.3">${PICS[w]}</div>`:'';
+const app=document.getElementById('app');
+const esc=s=>String(s).replace(/[&<>"]/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;'}[c]));
+const rnd=n=>Math.floor(Math.random()*n);
+let S={names:"Sam\nAlex\nJo\nChris",imps:1,deck:"Any",hint:true,mins:3,custom:""},G,tick,used=[];
+try{Object.assign(S,JSON.parse(localStorage.getItem('blankcard')||'{}'))}catch(e){}
+if(!Array.isArray(S.decks))S.decks=DECKS[S.deck]||S.deck==='Custom'?[S.deck]:Object.keys(DECKS).slice(0,5);
+if(!S.pm){S.pm={};if(S.pics)S.names.split('\n').forEach(x=>S.pm[x.trim()]='always')}
+function show(h){clearInterval(tick);document.body.classList.remove('busted');app.innerHTML=h;window.scrollTo(0,0)}
+function btn(text,fn,cls,tap){const b=document.createElement('button');b.textContent=tap?text:'Hold: '+text;b.className=cls||'';app.appendChild(b);
+if(tap){b.onclick=fn;return b}
+let t;const stop=()=>{clearTimeout(t);b.classList.remove('holding')},go=()=>{stop();b.classList.add('holding');t=setTimeout(fn,cls==='tiny'?2000:900)};
+b.onpointerdown=go;b.onpointerup=b.onpointerleave=b.onpointercancel=b.onblur=b.onkeyup=stop;
+b.onkeydown=e=>{if((e.key===' '||e.key==='Enter')&&!e.repeat){e.preventDefault();go()}};b.oncontextmenu=e=>e.preventDefault();return b}
+const opts=(list,v)=>list.map(([a,t])=>`<option value="${a}"${String(v)===String(a)?' selected':''}>${t}</option>`).join('');
+function setup(msg){
+quit.hidden=true;
+const chips=[...Object.keys(DECKS),'Custom'].map(k=>`<label class="chip"><input type="checkbox" name="d" value="${k}"${S.decks.includes(k)?' checked':''}><span>${k==='Custom'?'Your own words':k}</span></label>`).join('');
+show(`<header class="hero"><div class="fan" aria-hidden="true"><i></i><i></i><i>?</i></div><h1>Blank Card</h1><p>One of you doesn’t get the word. Find out who.</p></header>
+<label for="n" class="head">Who’s playing?</label><textarea id="n" rows="4" placeholder="One name per line, 3 to 12">${esc(S.names)}</textarea>
+<fieldset><legend class="head">Pick your decks</legend>${chips}</fieldset>
+<p role="alert">${msg||''}</p><div id="go"></div>
+<details${msg?' open':''}><summary>Options</summary>
+<label for="i">Impostors</label><select id="i">${opts([[1,'1'],[2,'2 (5 or more players)'],[3,'3 (7 or more players)']],S.imps)}</select>
+<label for="h">Impostor gets a clue</label><select id="h">${opts([[1,'Yes'],[0,'No']],+S.hint)}</select>
+<label for="f">Impostor can speak first</label><select id="f">${opts([[1,'Yes'],[0,'No']],S.first===false?0:1)}</select>
+<label for="m">Discussion timer</label><select id="m">${opts([[0,'Off'],[2,'2 minutes'],[3,'3 minutes'],[5,'5 minutes']],S.mins)}</select>
+<label for="c">Your own words, separated by commas</label><textarea id="c" rows="2">${esc(S.custom)}</textarea>
+<p class="head">Pictures for each player</p><div id="pm"></div></details>`);
+const box=document.getElementById('pm'),area=document.getElementById('n');
+const fill=()=>{box.innerHTML=[...new Set(area.value.split('\n').map(x=>x.trim()).filter(Boolean))].slice(0,12).map(x=>`<label>${esc(x)}<select data-n="${esc(x)}">${opts([['never','No picture'],['later','Picture after 5 seconds'],['always','Picture straight away']],S.pm[x]||'never')}</select></label>`).join('')};
+box.onchange=e=>{S.pm[e.target.dataset.n]=e.target.value};area.oninput=fill;fill();
+document.getElementById('go').appendChild(btn('Deal the cards',start,'',true))}
+function start(){
+const v=id=>document.getElementById(id).value;
+S={names:v('n'),imps:+v('i'),decks:[...document.querySelectorAll('[name=d]:checked')].map(x=>x.value),pm:S.pm,pics:v('n').split('\n').some(x=>['later','always'].includes(S.pm[x.trim()])),custom:v('c'),hint:v('h')==='1',mins:+v('m'),first:v('f')==='1'};
+try{localStorage.setItem('blankcard',JSON.stringify(S))}catch(e){}
+const names=[...new Set(S.names.split('\n').map(x=>x.trim()).filter(Boolean))];
+if(names.length<3||names.length>12)return setup('Add 3 to 12 different names.');
+if(S.imps*2>=names.length)return setup('Too many impostors for this group. Choose fewer.');
+if(!S.decks.length)return setup('Tick at least one deck.');
+const own=S.custom.split(',').map(x=>x.trim()).filter(Boolean);
+const words=S.decks.flatMap(k=>k==='Custom'?own:DECKS[k]||[]);
+if(!words.length)return setup('Add at least one word of your own.');
+const usable=S.pics?words.filter(w=>PICS[w]):words;
+if(!usable.length)return setup('None of those words have pictures. Tick a Phase deck or turn pictures off.');
+let pool=usable.filter(w=>!used.includes(w));if(!pool.length)pool=usable;
+const word=pool[rnd(pool.length)];used.push(word);
+const deck=S.decks.find(k=>DECKS[k]&&DECKS[k].includes(word))||'Your own words';
+const imps=new Set();while(imps.size<S.imps)imps.add(rnd(names.length));
+G={names,deck,word,imps};pass(0)}
+const KEY='blankcard-game';
+function save(stage,i){quit.hidden=false;try{localStorage.setItem(KEY,JSON.stringify({G:{...G,imps:[...G.imps]},stage,i,used}))}catch(e){}}
+function fresh(){try{localStorage.removeItem(KEY)}catch(e){}G=null;setup()}
+function pass(i){
+if(i>=G.names.length)return talk();
+save('pass',i);
+show(`<div class="card"><p>Pass the phone to</p><b>${esc(G.names[i])}</b><p>Don’t let anyone else look.</p></div>`);
+const imp=G.imps.has(i),c=app.querySelector('.card'),closed=c.innerHTML;
+const mode=S.pm[G.names[i]]||'never';let shown=mode==='always',timed=false;
+const secret=()=>imp?`${SPY}<b>You’re the impostor</b><p>${S.hint?'Clue: '+esc(clue(G.deck,G.word)):'No hints. Good luck.'}</p>`:`<p>The word is</p>${shown?pic(G.word):''}<b>${esc(G.word)}</b>`;
+const p=btn('Press and hold to peek',null,'',true);let since=0,done=false;
+const open=()=>{since=Date.now();c.innerHTML=secret();c.classList.toggle('blank',imp);
+if(mode==='later'&&!shown&&!imp){c.insertAdjacentHTML('beforeend','<div class="line"><i></i></div><p>Picture coming…</p>');tick=setTimeout(()=>{shown=true;c.innerHTML=secret()},5000)}};
+const shut=()=>{if(!since)return;clearTimeout(tick);const long=Date.now()-since>500;since=0;c.innerHTML=closed;c.classList.remove('blank');if(long&&!done){done=true;btn('I’ve seen it, pass on',()=>pass(i+1),'alt');
+const first=G.names.findIndex((x,k)=>!G.imps.has(k));
+const list=(DECKS[G.deck]||S.custom.split(',').map(x=>x.trim()).filter(Boolean)).filter(w=>(!S.pics||PICS[w])&&(!S.hint||clue(G.deck,w)===clue(G.deck,G.word)));
+let others=list.filter(w=>w!==G.word&&!used.includes(w));if(!others.length)others=list.filter(w=>w!==G.word);
+if(i===first&&others.length)btn('Switch word',()=>{G.word=others[rnd(others.length)];used.push(G.word);pass(i)},'tiny')}};
+p.onpointerdown=open;p.onpointerup=p.onpointerleave=p.onpointercancel=p.onblur=p.onkeyup=shut;
+p.onkeydown=e=>{if((e.key===' '||e.key==='Enter')&&!e.repeat){e.preventDefault();open()}};p.oncontextmenu=e=>e.preventDefault()}
+function talk(){
+if(!G.order){const o=[...G.names];for(let i=o.length-1;i>0;i--){const j=rnd(i+1);[o[i],o[j]]=[o[j],o[i]]}if(S.first===false){const imp=n=>G.imps.has(G.names.indexOf(n));if(imp(o[0])){const ok=o.map((n,k)=>k).filter(k=>!imp(o[k])),k=ok[rnd(ok.length)];[o[0],o[k]]=[o[k],o[0]]}}
+G.order=o}
+const order=G.order;if(!G.end)G.end=Date.now()+S.mins*6e4;save('talk');
+show(`<h2>Speaking order</h2><ol style="font-size:1.4rem">${order.map(n=>`<li>${esc(n)}</li>`).join('')}</ol><p>Give a one-word clue each, strictly in this order. Then argue about it.</p>${S.mins?'<div class="big" id="t"></div>':''}`);
+if(S.mins){const end=G.end;const draw=()=>{const s=Math.max(0,Math.ceil((end-Date.now())/1000));document.getElementById('t').textContent=s?Math.floor(s/60)+':'+String(s%60).padStart(2,'0'):'Time!'};draw();tick=setInterval(draw,250)}
+btn('Vote now',vote)}
+function vote(){
+save('vote');
+show(`<h2>Who gets your vote?</h2><p>Count to three, all point, then tap the most accused. If it’s a tie, argue more.</p>`);
+G.names.forEach((n,i)=>btn(n,()=>{show(`<h2>Accuse ${esc(n)}?</h2><p>There’s no going back after this.</p>`);btn('Yes, accuse',()=>result(i));btn('Choose someone else',vote,'alt',true)},'alt',true))}
+function result(i){
+save('result',i);
+let n=3;const count=()=>{if(!n)return verdict(i);show(`<div class="card shake"><p>The group accuses</p><b>${esc(G.names[i])}</b><div class="big" style="color:var(--red)">${n--}</div></div>`);tick=setTimeout(count,900)};count()}
+function verdict(i){
+const caught=G.imps.has(i);try{navigator.vibrate(caught?[120,60,300]:200)}catch(e){}
+show(`<div class="card flip${caught?' blank':''}">${caught?SPY:''}<b>${esc(G.names[i])}</b><div class="stamp" style="color:${caught?'var(--red)':'#1f5c4a'}">${caught?'IMPOSTOR':'INNOCENT'}</div><p>${caught?'Impostor, say your guess at the word out loud before anyone taps.':'The impostors win.'}</p></div>`);
+if(caught){document.body.classList.add('busted');for(let k=0;k<30;k++)app.insertAdjacentHTML('beforeend',`<i class="bit" style="left:${rnd(96)}vw;animation-delay:${rnd(1500)}ms"></i>`)}
+G.won=!caught;
+if(caught)btn('Show the word',reveal);else btn(G.imps.size>1?'Unmask the impostors':'Unmask the impostor',reveal)}
+function reveal(){
+save('reveal');
+const names=[...G.imps].map(i=>esc(G.names[i])),many=names.length>1;
+show(`<div class="card flip blank">${SPY}<p>${many?'The impostors were':'The impostor was'}</p>${names.map(n=>`<b style="font-size:4rem">${n}</b>`).join('')}<div class="stamp" style="color:var(--red)">IMPOSTOR</div><p>The word was</p>${pic(G.word)}<b>${esc(G.word)}</b></div><p style="text-align:center">${G.won?'Fooled you all. The impostor side wins.':'A correct guess wins it for the impostor. Otherwise the group wins.'}</p>`);
+document.body.classList.add('busted');for(let k=0;k<30;k++)app.insertAdjacentHTML('beforeend',`<i class="bit" style="left:${rnd(96)}vw;animation-delay:${rnd(1500)}ms"></i>`);
+try{navigator.vibrate([120,60,300])}catch(e){}
+btn('New round',fresh)}
+function resume(){
+let d;try{d=JSON.parse(localStorage.getItem(KEY))}catch(e){}
+if(!d)return setup();
+quit.hidden=true;
+show(`<div class="card"><b>Round in progress</b><p>${esc(d.G.names.join(', '))}</p></div>`);
+btn('Continue round',()=>{G={...d.G,imps:new Set(d.G.imps)};used=d.used||[];({pass,talk,vote,result,reveal})[d.stage](d.i)},'',true);
+btn('Start a new game',fresh,'alt')}
+const quit=btn('Quit game',resume,'tiny');quit.hidden=true;document.body.appendChild(quit);
+resume();
+</script>
+</body>
+</html>
