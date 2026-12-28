@@ -120,7 +120,42 @@ const WORDS=('cat:🐱 dog:🐶 pig:🐷 hen:🐔 sun:☀️ bus:🚌 bed:🛏�
 'pie:🥧:ie tie:👔:ie leaf:🍃:ea seal:🦭:ea peach:🍑:ea,ch boy:👦:oy toy:🧸:oy girl:👧:ir bird:🐦:ir shirt:👕:sh,ir paw:🐾:aw strawberry:🍓:aw '+
 'whale:🐳:wh,a-e wheel:🛞:wh,ee phone:📱:ph,o-e dolphin:🐬:ph screw:🔩:ew cake:🎂:a-e snake:🐍:a-e kite:🪁:i-e bike:🚲:i-e bone:🦴:o-e nose:👃:o-e cube:🧊:u-e')
 .replace('tray:🫙:ay ','hay:🌾:ay ').split(' ').map(x=>{const [w,e,t]=x.split(':');return{w,e,t:t?t.split(','):['easy']}});
-const SOUNDS=['easy','sh','ch','th','ng','ck','qu','ai','ee','igh','oa','oo','ar','or','ur','ow','oi','ear','air','er','ay','ou','ie','ea','oy','ir','aw','wh','ph','ew','a-e','i-e','o-e','u-e'];
+const SOUNDS=['easy','sh','ch','th','ng','ck','qu','ai','ee','igh','oa','oo','ar','or','ur','ow','oi','ear','air','er','ay','ou','ie','ue','ea','oy','ir','aw','wh','ph','ew','a-e','i-e','o-e','u-e'];
+Object.entries({easy:'mat sat pat rat man pan can fan van map cap tap nap bag tag wag dad mad sad ham jam ram yam pen ten men net wet pet vet jet leg peg beg red fed web bin pin tin win fin lip dip hip zip sip big dig wig fig lid kid hit sit bit mix six pot hot dot cot log fog jog mop top hop pop box rod job cub tub rub mud bud hug mug rug jug nut cut hut run fun gum yes yum zig',
+sh:'shop shed shut shin shell ship dish fish wish rush hush mash cash rash bash posh gosh lush mush shall shock shack shift brush crash fresh flash splash',
+ch:'chip chop chat chin chug chum much such rich chess chill chick check chuck chap chest lunch bench punch bunch crunch pinch champ',
+th:'thin thick this that then them with moth path math bath thud thump thing think thank cloth tenth teeth three throw',
+ng:'sing song long king ring wing bang hang rang sang lung hung sung rung ping pong ding dong gong fang swing bring sting string spring',
+ck:'back sack pack rack tack neck peck deck kick lick pick sick tick lock rock dock sock duck luck muck tuck clock black truck stick brick',
+qu:'quit quiz quack quick queen quilt queer quill squid squat squint',
+ai:'rain pain main gain wait bait tail nail sail pail hail jail mail rail paint train snail chain brain drain stain plait',
+ee:'see bee tree feet meet beet deep keep peep seem seen teen weed feed need seed heel peel feel reef week cheek sheep sleep sweep green sheet steel queen',
+igh:'high sigh night light right sight fight might tight fright bright flight slight thigh knight',
+oa:'oak oat boat coat goat road toad load soap foam loaf coal goal soak moan groan float throat toast coach roast',
+oo:'zoo too moo boo food mood moon soon noon boot root toot hoot pool cool fool tool roof room zoom broom spoon hoof look book cook hook took foot wood good wool hood',
+ar:'car bar far jar arm art ark bark dark park mark card hard yard farm harm cart dart part tart star scar barn yarn shark sharp start smart',
+or:'for fork cork pork born corn horn torn worn cord ford lord sort port fort short sport storm north horse',
+ur:'fur burn turn hurt curl surf urn burp burst church curb curve purr nurse purse turnip burger',
+ow:'cow how now bow row wow owl howl fowl down town gown brown crown frown clown growl prowl crowd towel',
+oi:'oil boil coil foil soil toil coin join joint point moist hoist noise poison spoil',
+ear:'ear dear fear hear near rear tear year gear beard clear spear smear',
+air:'air fair hair pair chair stair lair flair',
+er:'her fern herd term perch verb kerb jerk hammer ladder letter dinner supper butter rubber summer winter sister mixer boxer',
+ay:'day may say way hay lay pay ray bay play clay tray pray stay sway spray crayon',
+ou:'out our loud cloud shout pout bout sour count found round sound ground mouse house mouth south proud scout sprout',
+ie:'pie tie lie die cried tried fried dried flies spies',
+ue:'blue glue clue true due cue hue argue rescue statue',
+ea:'eat sea tea pea each leaf leak beak peak meal seal real team beam bean jean meat seat heat neat heap leap read bead peach beach teach reach dream cream steam clean',
+oy:'boy toy joy soy enjoy annoy royal oyster cowboy',
+ir:'sir stir bird dirt girl firm shirt skirt first third birth whirl twirl thirsty',
+aw:'saw paw jaw law raw claw draw straw dawn yawn lawn fawn prawn crawl shawl hawk',
+wh:'when whip whim whizz which whisk white wheel whale wheat whisper whistle',
+ph:'phone photo dolphin elephant alphabet graph phonics orphan',
+ew:'new few dew chew flew blew grew drew crew stew screw threw',
+'a-e':'cake bake lake make take rake came game name same tame gate late date mate cave wave gave save shave snake shape plane grape',
+'i-e':'bike like hike kite bite time lime dime mine line nine pine vine five dive hive ride side hide wide pipe slide smile shine',
+'o-e':'bone cone phone stone home nose rose hose rope hope pole hole mole note vote joke woke poke globe slope smoke',
+'u-e':'cube tube cute mute huge use fuse mule rule rude tune June flute prune'}).forEach(([t,list])=>list.split(' ').forEach(w=>{const o=WORDS.find(x=>x.w===w);if(!o)WORDS.push({w,t:[t]});else if(!o.t.includes(t))o.t.push(t)}));
 function mark(w,on){const hit=new Set();on.forEach(x=>{if(x==='easy')return;
 if(x[1]==='-'){const a=w.lastIndexOf(x[0],w.length-3);if(a>=0&&w.endsWith('e')){hit.add(a);hit.add(w.length-1)}}
 else{const a=w.indexOf(x);if(a>=0)for(let k=0;k<x.length;k++)hit.add(a+k)}});
@@ -140,7 +175,7 @@ if(!left.length){left=WORDS.filter(o=>o.t.some(t=>S.snd.includes(t)));for(let i=
 if(left.length>1&&left[left.length-1].w===last)left.unshift(left.pop())}
 const o=left.pop(),word=`<b style="font-size:4rem">${mark(o.w,o.t.filter(t=>S.snd.includes(t)))}</b>`;
 show(`<div class="card">${word}</div>`);
-btn('Check: am I right?',()=>{say(o.w);show(`<div class="card flip">${word}<div aria-hidden="true" style="font-size:7rem;line-height:1.3">${o.e}</div></div>`);
+btn('Check: am I right?',()=>{say(o.w);show(`<div class="card flip">${word}<div aria-hidden="true" style="font-size:7rem;line-height:1.3">${o.e||'✓'}</div></div>`);
 btn('🔊 Hear it again',()=>say(o.w),'alt',true);btn('Next word',()=>read(left,o.w),'',true);btn('Change sounds',()=>sounds(),'tiny')},'',true)}
 function start(){
 const v=id=>document.getElementById(id).value;
