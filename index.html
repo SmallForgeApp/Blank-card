@@ -132,13 +132,16 @@ btn('Start reading',()=>{S.snd=[...document.querySelectorAll('[name=s]:checked')
 try{localStorage.setItem('blankcard',JSON.stringify(S))}catch(e){}
 if(!S.snd.length)return sounds('Tick at least one sound.');read([])},'',true);
 btn('Back to the card game',()=>setup(),'alt',true)}
+function say(w){try{const u=new SpeechSynthesisUtterance(w);u.lang='en-GB';u.rate=.8;
+const v=speechSynthesis.getVoices().find(v=>v.lang.replace('_','-')==='en-GB');if(v)u.voice=v;speechSynthesis.cancel();speechSynthesis.speak(u)}catch(e){}}
+try{speechSynthesis.getVoices()}catch(e){}
 function read(left,last){
 if(!left.length){left=WORDS.filter(o=>o.t.some(t=>S.snd.includes(t)));for(let i=left.length-1;i>0;i--){const j=rnd(i+1);[left[i],left[j]]=[left[j],left[i]]}
 if(left.length>1&&left[left.length-1].w===last)left.unshift(left.pop())}
 const o=left.pop(),word=`<b style="font-size:4rem">${mark(o.w,o.t.filter(t=>S.snd.includes(t)))}</b>`;
 show(`<div class="card">${word}</div>`);
-btn('Show the picture',()=>{show(`<div class="card flip">${word}<div aria-hidden="true" style="font-size:7rem;line-height:1.3">${o.e}</div></div>`);
-btn('Next word',()=>read(left,o.w),'',true);btn('Change sounds',()=>sounds(),'tiny')},'',true)}
+btn('Check: am I right?',()=>{say(o.w);show(`<div class="card flip">${word}<div aria-hidden="true" style="font-size:7rem;line-height:1.3">${o.e}</div></div>`);
+btn('🔊 Hear it again',()=>say(o.w),'alt',true);btn('Next word',()=>read(left,o.w),'',true);btn('Change sounds',()=>sounds(),'tiny')},'',true)}
 function start(){
 const v=id=>document.getElementById(id).value;
 S={safe:S.safe,snd:S.snd,names:v('n'),imps:+v('i'),decks:[...document.querySelectorAll('[name=d]:checked')].map(x=>x.value),pm:S.pm,pics:v('n').split('\n').some(x=>['later','always'].includes(S.pm[x.trim()])),custom:v('c'),hint:v('h')==='1',mins:+v('m'),first:v('f')==='1'};
